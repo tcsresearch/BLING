@@ -18,3 +18,9 @@ SanityCheck_VarNotEmpty() {
 
     return "$has_error"
 }
+
+# Check a single variable
+# SanityCheck_VarNotEmpty "Today" || exit 1
+
+# Or check multiple required environment variables at once
+# SanityCheck_VarNotEmpty "Today" "CONFIG_DIR" "TARGET_HOST" || exit 1
