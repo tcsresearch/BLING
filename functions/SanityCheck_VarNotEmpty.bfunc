@@ -1,0 +1,20 @@
+SanityCheck_VarNotEmpty() {
+    local var_name
+    local has_error=0
+
+    # Ensure at least one variable name was passed to the function
+    if [ "$#" -eq 0 ]; then
+        printf '[ ERROR ] %s: No variable names provided to check.\n' "${FUNCNAME[0]}" >&2
+        return 1
+    fi
+
+    for var_name in "$@"; do
+        # ${!var_name:-} safely looks up the value of the variable by name
+        if [ -z "${!var_name:-}" ]; then
+            printf '[ ERROR ] Required variable "%s" is unset or empty.\n' "$var_name" >&2
+            has_error=1
+        fi
+    done
+
+    return "$has_error"
+}
