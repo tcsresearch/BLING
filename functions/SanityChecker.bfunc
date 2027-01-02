@@ -88,10 +88,16 @@ while [[ "$#" -gt 0 ]]; do
             ;;
         -h|--help)
             echo "Usage: $0 [--config FILE] [--function NAME] [--profile NAME] [--excludes LIST]"
+            if [[ "${BASH_SOURCE[0]}" != "${0}" ]]; then
+                return 0
+            fi
             exit 0
             ;;
         *)
             echo "Unknown parameter: $1"
+            if [[ "${BASH_SOURCE[0]}" != "${0}" ]]; then
+                return 1
+            fi
             exit 1
             ;;
     esac
